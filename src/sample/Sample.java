@@ -50,6 +50,9 @@ public class Sample {
 		int[] suministros = {4, 7, 2, 6, 3};
 
 		System.out.println("Suministros encontrados: " + metodos.totalSuministros(suministros));
+		
+		//--------------------
+		System.out.println("Commit de la semana 12 completado");
 	}
 	
 
