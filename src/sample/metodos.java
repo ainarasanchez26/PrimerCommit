@@ -1,6 +1,11 @@
 package sample;
+import java.util.HashMap;
 
 public class metodos {
+		private static final int FILAS = 5;
+		private static final int COLUMNAS = 8;	
+		private static HashMap<Double, boolean[][]> reservas = new HashMap<Double, boolean[][]>();
+		
 	public static double calculaPi(double precision) {
 		int n=0;
 		double suma=0.0; 
@@ -43,5 +48,22 @@ public class metodos {
 			return 0;
 		}
 		return suministros[posicion] + totalSuministrosRecursivo(suministros, posicion + 1);
+	}
+	
+	public static boolean verPeliculaDoomsday(int fila, int columna, double hora) {
+		if (fila < 1 || fila > FILAS || columna < 1 || columna > COLUMNAS) {
+			return false;
+		}
+		if (!reservas.containsKey(hora)) {
+			boolean[][] nuevaSala = new boolean[FILAS][COLUMNAS];
+			reservas.put(hora, nuevaSala);
+		}
+
+		boolean[][] sala = reservas.get(hora);
+		if (sala[fila - 1][columna - 1] == false) {
+			sala[fila - 1][columna - 1] = true;
+			return true;
+		}
+		return false;
 	}
 }

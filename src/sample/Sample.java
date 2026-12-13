@@ -53,7 +53,11 @@ public class Sample {
 		
 		//--------------------
 		System.out.println("Commit de la semana 12 completado");
-		System.out.println("Commit de la semana 13 completado");	}
-	
+		System.out.println("Commit de la semana 13 completado");
+		//--------------------
+		boolean reserva1 = metodos.verPeliculaDoomsday(3, 5, 20.30);
 
+		System.out.println("Reserva fila 3, asiento 5: " + reserva1);
+		
+	}
 }
